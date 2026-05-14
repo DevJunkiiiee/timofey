@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Портфолио Тимофея Загайнова</title>
+        <style>
+            @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+            :root {
+                --primary-text: #111827;
+                --secondary-text: #4b5563;
+                --accent-blue: #3b82f6;
+                --bg-card: #ffffff;
+                --tag-bg: #eff6ff;
+                --nav-bg: rgba(255, 255, 255, 0.9);
+                --border-color: #f0f0f0;
+                --margin-size: 24px;
+            }
+
+            html {
+                scroll-behavior: smooth;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: "Inter", sans-serif;
+                background-color: #f9fafb;
+                color: var(--primary-text);
+            }
+
+            /* Навигация */
+            .nav-header {
+                position: fixed;
+                top: 0;
+                width: 100%;
+                background: var(--nav-bg);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--border-color);
+                z-index: 1000;
+                display: flex;
+                justify-content: center;
+                padding: 14px 0;
+            }
+
+            .nav-menu {
+                display: flex;
+                gap: 12px;
+            }
+
+            .nav-link {
+                text-decoration: none;
+                color: var(--secondary-text);
+                font-weight: 500;
+                font-size: 15px;
+                padding: 10px 20px;
+                border-radius: 10px;
+                transition: all 0.2s ease;
+            }
+
+            .nav-link:hover {
+                background-color: var(--tag-bg);
+                color: var(--accent-blue);
+            }
+
+            .page-wrapper {
+                max-width: 1400px;
+                margin: 0 auto;
+                padding: 120px var(--margin-size) 80px var(--margin-size);
+                display: flex;
+                flex-direction: column;
+                gap: 32px;
+            }
+
+            /* Главный блок */
+            .hero-card {
+                width: 100%;
+                background-color: var(--bg-card);
+                border-radius: 40px;
+                box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+                border: 1px solid var(--border-color);
+                display: flex;
+                align-items: stretch;
+                overflow: hidden;
+                min-height: 500px;
+                scroll-margin-top: 100px;
+            }
+
+            .hero-content {
+                flex: 1.4;
+                padding: 80px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                text-align: left;
+            }
+
+            .hero-image-wrapper {
+                flex: 0.8;
+                background: radial-gradient(
+                    circle at center,
+                    #9ca3af 1%,
+                    #fff 100%
+                );
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+                overflow: hidden;
+                position: relative;
+            }
+
+            .hero-image {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: top;
+            }
+
+            .badge {
+                display: inline-block;
+                background-color: var(--tag-bg);
+                color: var(--accent-blue);
+                font-size: 13px;
+                font-weight: 700;
+                padding: 8px 18px;
+                border-radius: 50px;
+                margin-bottom: 24px;
+                text-transform: uppercase;
+                letter-spacing: 0.05em;
+            }
+
+            .title {
+                font-size: clamp(36px, 5vw, 56px);
+                font-weight: 800;
+                margin: 0 0 24px 0;
+                line-height: 1.05;
+                letter-spacing: -0.03em;
+            }
+
+            .subtitle {
+                color: var(--secondary-text);
+                font-size: 20px;
+                line-height: 1.6;
+                margin-bottom: 48px;
+                max-width: 600px;
+            }
+
+            .footer-info {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                padding-top: 40px;
+                border-top: 1px solid #f3f4f6;
+                margin-top: auto;
+            }
+
+            .group-label {
+                font-size: 14px;
+                color: #9ca3af;
+                text-transform: uppercase;
+                font-weight: 600;
+                letter-spacing: 0.05em;
+            }
+
+            .group-number {
+                background: #111827;
+                color: #fff;
+                padding: 6px 16px;
+                border-radius: 10px;
+                font-weight: 600;
+                font-size: 15px;
+            }
+
+            /* Секция с фото на всю площадь */
+            #photo1 {
+                min-height: 600px;
+                background-image: url("one-continuous-line-drawing-happy-600nw-2681043055 (1).jpg");
+                background-size: cover;
+                background-position: center;
+                background-repeat: no-repeat;
+                border-radius: 40px;
+                border: 1px solid var(--border-color);
+                padding: 0;
+            }
+
+            .section-card {
+                background: var(--bg-card);
+                padding: 80px;
+                border-radius: 40px;
+                border: 1px solid var(--border-color);
+                scroll-margin-top: 100px;
+            }
+
+            .section-title {
+                font-size: 32px;
+                font-weight: 700;
+                margin-bottom: 24px;
+                letter-spacing: -0.02em;
+            }
+
+            @media (max-width: 900px) {
+                .hero-card {
+                    flex-direction: column-reverse;
+                }
+                .hero-content {
+                    padding: 60px 40px;
+                    text-align: center;
+                    align-items: center;
+                }
+                .hero-image-wrapper {
+                    height: 400px;
+                }
+                .footer-info {
+                    justify-content: center;
+                }
+                .section-card {
+                    padding: 60px 40px;
+                }
+                #photo1 {
+                    min-height: 400px;
+                }
+            }
+
+            @media (max-width: 600px) {
+                .section-card,
+                #photo1,
+                .hero-card {
+                    border-radius: 24px;
+                }
+                #photo1 {
+                    min-height: 300px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header class="nav-header">
+            <nav class="nav-menu">
+                <a href="#home" class="nav-link">Главное</a>
+                <a href="#about" class="nav-link">Родителям</a>
+                <a href="#achievements" class="nav-link">Ученикам</a>
+                <a href="#works" class="nav-link">Коллегам</a>
+                <a href="#future-teacher" class="nav-link">Будущее</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
+            </nav>
+        </header>
+
+        <main class="page-wrapper">
+            <section id="home" class="hero-card">
+                <div class="hero-content">
+                    <h1 class="title">Портфолио<br />Тимофея Загайнова</h1>
+                    <p class="subtitle">
+                        Будущий преподаватель начальных классов.
+                        Профессиональный подход к обучению и воспитанию с первых
+                        шагов в образовании.
+                    </p>
+                    <div class="badge">
+                        Специальность 44.02.02 преподавание в начальных классах
+                    </div>
+                    <div class="footer-info">
+                        <span class="group-label">Студент группы</span>
+                        <span class="group-number">22А</span>
+                    </div>
+                </div>
+                <div class="hero-image-wrapper">
+                    <img
+                        src="timoha.png"
+                        alt="Тимофей Загайнов"
+                        class="hero-image"
+                    />
+                </div>
+            </section>
+
+            <section id="photo1"></section>
+
+            <section id="about" class="section-card">
+                <h2 class="section-title">Родителям</h2>
+                <div style="display: flex; flex-direction: column; gap: 40px">
+                    <div class="personal-message" style="max-width: 900px">
+                        <p
+                            style="
+                                color: var(--secondary-text);
+                                font-size: 19px;
+                                line-height: 1.8;
+                                margin-bottom: 20px;
+                            "
+                        >
+                            Здравствуйте! Меня зовут
+                            <strong>Тимофей Загайнов</strong>. Я верю, что
+                            начальная школа — это фундамент личности. Моя цель
+                            как педагога — сделать этот фундамент крепким, а
+                            процесс познания — захватывающим приключением.
+                        </p>
+                        <p
+                            style="
+                                color: var(--secondary-text);
+                                font-size: 19px;
+                                line-height: 1.8;
+                            "
+                        >
+                            Я создаю среду, где ребенку не страшно ошибаться. В
+                            работе я совмещаю классические методики с
+                            современными технологиями, чтобы каждый урок был
+                            наглядным. Для меня важно быть наставником, который
+                            поможет раскрыть потенциал вашего ребенка.
+                        </p>
+                    </div>
+
+                    <div
+                        class="photo-composition"
+                        style="
+                            display: grid;
+                            grid-template-columns: 1.5fr 1fr;
+                            gap: 24px;
+                            min-height: 450px;
+                        "
+                    >
+                        <div
+                            style="
+                                position: relative;
+                                background: #f3f4f6;
+                                border-radius: 30px;
+                                overflow: hidden;
+                                border: 1px solid var(--border-color);
+                            "
+                        >
+                            <img
+                                src="uchebni.jpg"
+                                alt="Урок"
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    object-fit: cover;
+                                "
+                            />
+                            <div
+                                style="
+                                    position: absolute;
+                                    bottom: 20px;
+                                    left: 20px;
+                                    background: rgba(255, 255, 255, 0.9);
+                                    backdrop-filter: blur(4px);
+                                    padding: 8px 16px;
+                                    border-radius: 12px;
+                                    font-size: 13px;
+                                    font-weight: 600;
+                                    color: var(--accent-blue);
+                                    display: flex;
+                                    align-items: center;
+                                    gap: 8px;
+                                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+                                "
+                            >
+                                <span>👨‍🏫</span> Учебный процесс
+                            </div>
+                        </div>
+                        <div
+                            style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 24px;
+                            "
+                        >
+                            <div
+                                style="
+                                    flex: 1;
+                                    position: relative;
+                                    background: #f3f4f6;
+                                    border-radius: 30px;
+                                    overflow: hidden;
+                                    border: 1px solid var(--border-color);
+                                "
+                            >
+                                <img
+                                    src="deyat.jpg"
+                                    alt="Творчество"
+                                    style="
+                                        width: 100%;
+                                        height: 100%;
+                                        object-fit: cover;
+                                    "
+                                />
+                                <div
+                                    style="
+                                        position: absolute;
+                                        bottom: 15px;
+                                        left: 15px;
+                                        background: rgba(255, 255, 255, 0.9);
+                                        padding: 6px 12px;
+                                        border-radius: 10px;
+                                        font-size: 12px;
+                                        font-weight: 600;
+                                        color: var(--primary-text);
+                                    "
+                                >
+                                    👶 Работа с детьми
+                                </div>
+                            </div>
+                            <div
+                                style="
+                                    flex: 1;
+                                    position: relative;
+                                    background: #f3f4f6;
+                                    border-radius: 30px;
+                                    overflow: hidden;
+                                    border: 1px solid var(--border-color);
+                                "
+                            >
+                                <img
+                                    src="dostijenya.jpg"
+                                    alt="Успехи"
+                                    style="
+                                        width: 100%;
+                                        height: 100%;
+                                        object-fit: cover;
+                                    "
+                                />
+                                <div
+                                    style="
+                                        position: absolute;
+                                        bottom: 15px;
+                                        left: 15px;
+                                        background: rgba(255, 255, 255, 0.9);
+                                        padding: 6px 12px;
+                                        border-radius: 10px;
+                                        font-size: 12px;
+                                        font-weight: 600;
+                                        color: var(--primary-text);
+                                    "
+                                >
+                                    🏆 Достижения
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="achievements" class="section-card">
+                <h2 class="section-title">Ученикам</h2>
+                <div style="display: flex; flex-direction: column; gap: 40px">
+                    <div class="student-message" style="max-width: 900px">
+                        <p
+                            style="
+                                color: var(--secondary-text);
+                                font-size: 19px;
+                                line-height: 1.8;
+                                margin-bottom: 20px;
+                            "
+                        >
+                            Привет! Рад видеть тебя здесь. Школа — это не только
+                            учебники и правила, это место, где мы вместе будем
+                            <strong>совершать открытия</strong>, разгадывать
+                            сложные загадки и учиться новому каждый день.
+                        </p>
+                        <p
+                            style="
+                                color: var(--secondary-text);
+                                font-size: 19px;
+                                line-height: 1.8;
+                            "
+                        >
+                            На моих уроках мы не просто учимся писать и считать.
+                            Мы учимся дружить, помогать друг другу и не бояться
+                            задавать вопросы «Почему?». Помни: каждый из вас —
+                            маленький первооткрыватель, а я здесь, чтобы помочь
+                            тебе в этом крутом путешествии!
+                        </p>
+                    </div>
+
+                    <div
+                        class="photo-composition"
+                        style="
+                            display: grid;
+                            grid-template-columns: 1.5fr 1fr;
+                            gap: 24px;
+                            min-height: 450px;
+                        "
+                    >
+                        <div
+                            style="
+                                position: relative;
+                                background: #fff7ed;
+                                border-radius: 30px;
+                                overflow: hidden;
+                                border: 1px solid #ffedd5;
+                            "
+                        >
+                            <img
+                                src="raspisanie.jpg"Наш класс"
+                                style="
+                                    width: 100%;
+                                    height: 100%;
+                                    object-fit: cover;
+                                "
+                            />
+                            <div
+                                style="
+                                    position: absolute;
+                                    top: 20px;
+                                    left: 20px;
+                                    background: #3b82f6;
+                                    color: white;
+                                    padding: 8px 20px;
+                                    border-radius: 50px;
+                                    font-size: 14px;
+                                    font-weight: 700;
+                                    box-shadow: 0 4px 15px
+                                        rgba(59, 130, 246, 0.4);
+                                "
+                            >
+                                🚀 Время открытий
+                            </div>
+                        </div>
+                        <div
+                            style="
+                                display: flex;
+                                flex-direction: column;
+                                gap: 24px;
+                            "
+                        >
+                            <div
+                                style="
+                                    flex: 1;
+                                    position: relative;
+                                    background: #f0fdf4;
+                                    border-radius: 30px;
+                                    overflow: hidden;
+                                    border: 1px solid #dcfce7;
+                                "
+                            >
+                                <img
+                                    src="ideya.png"
+                                    alt="Наше творчество"
+                                    style="
+                                        width: 100%;
+                                        height: 100%;
+                                        object-fit: cover;
+                                    "
+                                />
+                                <div
+                                    style="
+                                        position: absolute;
+                                        bottom: 15px;
+                                        right: 15px;
+                                        background: #10b981;
+                                        color: white;
+                                        padding: 6px 14px;
+                                        border-radius: 10px;
+                                        font-size: 12px;
+                                        font-weight: 600;
+                                    "
+                                >
+                                    💡 Твои идеи
+                                </div>
+                            </div>
+                            <div
+                                style="
+                                    flex: 1;
+                                    position: relative;
+                                    background: #fef2f2;
+                                    border-radius: 30px;
+                                    overflow: hidden;
+                                    border: 1px solid #fee2e2;
+                                "
+                            >
+                                <img
+                                    src="komanda.avif"
+                                    alt="Дружба"
+                                    style="
+                                        width: 100%;
+                                        height: 100%;
+                                        object-fit: cover;
+                                    "
+                                />
+                                <div
+                                    style="
+                                        position: absolute;
+                                        bottom: 15px;
+                                        right: 15px;
+                                        background: #ef4444;
+                                        color: white;
+                                        padding: 6px 14px;
+                                        border-radius: 10px;
+                                        font-size: 12px;
+                                        font-weight: 600;
+                                    "
+                                >
+                                    🤝 Сила в команде
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="
+                            text-align: center;
+                            color: #9ca3af;
+                            font-size: 14px;
+                            font-style: italic;
+                        "
+                    >
+                        «Твои возможности безграничны, стоит только начать!»
+                    </div>
+                </div>
+            </section>
+
+            <section id="works" class="section-card">
+                <h2 class="section-title">Коллегам</h2>
+                <div style="display: flex; flex-direction: column; gap: 40px">
+                    <div class="colleague-message" style="max-width: 900px">
+                        <p style="color: var(--secondary-text); font-size: 19px; line-height: 1.8; margin-bottom: 20px;">
+                            Уважаемые коллеги! Я убежден, что современный учитель — это вечный ученик. В своей практике я делаю ставку на <strong>цифровизацию</strong> образовательного процесса и активное использование <strong>интерактивных методик</strong>.
+                        </p>
+                        <p style="color: var(--secondary-text); font-size: 19px; line-height: 1.8;">
+                            Я всегда открыт для профессионального диалога, обмена методическими находками и совместных междисциплинарных проектов. Давайте вместе создавать образовательную среду, которая будет отвечать вызовам будущего.
+                        </p>
+                    </div>
+
+                    <div class="photo-composition" style="display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; min-height: 450px;">
+                        <div style="position: relative; background: #f1f5f9; border-radius: 30px; overflow: hidden; border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center;">
+                            <img src="metoda.avif" alt="Методическая работа" style="width: 100%; height: 100%; object-fit: cover;" />
+                            <div style="position: absolute; bottom: 20px; left: 20px; background: rgba(30, 41, 59, 0.8); backdrop-filter: blur(8px); color: white; padding: 10px 20px; border-radius: 12px; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 10px;">
+                                <span>📖</span> Профессиональный рост
+                            </div>
+                        </div>
+
+                        <div style="display: flex; flex-direction: column; gap: 24px;">
+                            <div style="flex: 1.2; position: relative; background: #eff6ff; border-radius: 30px; overflow: hidden; border: 1px solid #dbeafe;">
+                                <img src="tech.jpg" alt="Технологии" style="width: 100%; height: 100%; object-fit: cover;" />
+                                <div style="position: absolute; top: 15px; right: 15px; background: var(--accent-blue); color: white; padding: 6px 14px; border-radius: 10px; font-size: 12px; font-weight: 600; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);">
+                                    💻 EdTech решения
+                                </div>
+                            </div>
+
+                            <div style="flex: 1; display: flex; flex-direction: column; gap: 12px;">
+                                <a href="mat_urok.docx" download style="flex: 1; text-decoration: none; display: flex; align-items: center; gap: 12px; padding: 16px; background: #f8fafc; border: 1px solid var(--border-color); border-radius: 20px; transition: all 0.2s ease;" onmouseover="this.style.background='#fff'; this.style.borderColor='var(--accent-blue)';" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='var(--border-color)';">
+                                    <div style="font-size: 20px;">📄</div>
+                                    <div style="overflow: hidden;">
+                                        <div style="font-size: 14px; font-weight: 700; color: var(--primary-text); white-space: nowrap; text-overflow: ellipsis;">Математический урок</div>
+                                        <div style="font-size: 12px; color: #94a3b8;">Скачать .docx</div>
+                                    </div>
+                                </a>
+
+                                <a href="vneshny_vid.docx" download style="flex: 1; text-decoration: none; display: flex; align-items: center; gap: 12px; padding: 16px; background: #f8fafc; border: 1px solid var(--border-color); border-radius: 20px; transition: all 0.2s ease;" onmouseover="this.style.background='#fff'; this.style.borderColor='var(--accent-blue)';" onmouseout="this.style.background='#f8fafc'; this.style.borderColor='var(--border-color)';">
+                                    <div style="font-size: 20px;">📄</div>
+                                    <div style="overflow: hidden;">
+                                        <div style="font-size: 14px; font-weight: 700; color: var(--primary-text); white-space: nowrap; text-overflow: ellipsis;">Принятие внешнего вида</div>
+                                        <div style="font-size: 12px; color: #94a3b8;">Скачать .docx</div>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="future-teacher"
+                class="section-card"
+                style="
+                    background: linear-gradient(
+                        135deg,
+                        #ffffff 0%,
+                        #f0f7ff 100%
+                    );
+                "
+            >
+                <h2 class="section-title">Педагог будущего</h2>
+                <div
+                    style="
+                        display: flex;
+                        flex-direction: column;
+                        gap: 40px;
+                        align-items: center;
+                        text-align: center;
+                    "
+                >
+                    <div
+                        class="poem-container"
+                        style="max-width: 700px; position: relative"
+                    >
+                        <span
+                            style="
+                                position: absolute;
+                                top: -40px;
+                                left: -20px;
+                                font-size: 80px;
+                                color: rgba(59, 130, 246, 0.1);
+                                font-family: serif;
+                            "
+                            >&ldquo;</span
+                        >
+
+                        <p
+                            style="
+                                font-size: 22px;
+                                line-height: 1.8;
+                                color: var(--primary-text);
+                                font-style: italic;
+                                margin: 0;
+                            "
+                        >
+                            Век технологий, цифр и скоростей,<br />
+                            Где ИИ чертит новые маршруты,<br />
+                            Но среди ярких бликов и сетей<br />
+                            Важны всё так же важные минуты.
+                        </p>
+                        <br />
+                        <p
+                            style="
+                                font-size: 22px;
+                                line-height: 1.8;
+                                color: var(--primary-text);
+                                font-style: italic;
+                                margin: 0;
+                            "
+                        >
+                            Учитель будущего — это не экран,<br />
+                            А тот, кто искру в сердце раздувает.<br />
+                            Кто строит мост сквозь знаний океан<br />
+                            И вместе с ними мир вновь открывает.
+                        </p>
+                        <br />
+                        <p
+                            style="
+                                font-size: 22px;
+                                line-height: 1.8;
+                                color: var(--primary-text);
+                                font-style: italic;
+                                margin: 0;
+                            "
+                        >
+                            Планшет и разум, книга и душа —<br />
+                            Единство смыслов в каждом новом шаге.<br />
+                            Вести к мечте, заветный путь верша,<br />
+                            С улыбкой, верой и большой отвагой.
+                        </p>
+
+                        <span
+                            style="
+                                position: absolute;
+                                bottom: -60px;
+                                right: -20px;
+                                font-size: 80px;
+                                color: rgba(59, 130, 246, 0.1);
+                                font-family: serif;
+                            "
+                            >&rdquo;</span
+                        >
+                    </div>
+
+                    <div
+                        style="
+                            width: 100%;
+                            max-width: 400px;
+                            height: 4px;
+                            background: linear-gradient(
+                                90deg,
+                                transparent,
+                                var(--accent-blue),
+                                transparent
+                            );
+                            margin: 20px 0;
+                            opacity: 0.3;
+                        "
+                    ></div>
+
+                    <div
+                        style="
+                            display: flex;
+                            gap: 24px;
+                            justify-content: center;
+                            flex-wrap: wrap;
+                        "
+                    >
+                        <div
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                color: var(--secondary-text);
+                                font-weight: 500;
+                            "
+                        >
+                            <span>🧠</span> Интеллект
+                        </div>
+                        <div
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                color: var(--secondary-text);
+                                font-weight: 500;
+                            "
+                        >
+                            <span>❤️</span> Эмпатия
+                        </div>
+                        <div
+                            style="
+                                display: flex;
+                                align-items: center;
+                                gap: 10px;
+                                color: var(--secondary-text);
+                                font-weight: 500;
+                            "
+                        >
+                            <span>⚡</span> Инновации
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="contacts" class="section-card">
+                <h2 class="section-title">Контакты</h2>
+                <div style="display: flex; flex-direction: column; gap: 32px">
+                    <p
+                        style="
+                            color: var(--secondary-text);
+                            font-size: 18px;
+                            max-width: 600px;
+                        "
+                    >
+                        Я всегда открыт для предложений, профессиональных
+                        вопросов и сотрудничества. Выберите удобный для вас
+                        способ связи:
+                    </p>
+
+                    <div
+                        style="
+                            display: grid;
+                            grid-template-columns: repeat(
+                                auto-fit,
+                                minmax(280px, 1fr)
+                            );
+                            gap: 20px;
+                        "
+                    >
+                        <a
+                            href="tel:+79828126007"
+                            style="
+                                text-decoration: none;
+                                display: flex;
+                                align-items: center;
+                                gap: 20px;
+                                padding: 24px;
+                                background: #f8fafc;
+                                border: 1px solid var(--border-color);
+                                border-radius: 20px;
+                                transition: all 0.3s ease;
+                            "
+                            onmouseover="
+                                this.style.borderColor = 'var(--accent-blue)';
+                                this.style.transform = 'translateY(-2px)';
+                            "
+                            onmouseout="
+                                this.style.borderColor = 'var(--border-color)';
+                                this.style.transform = 'translateY(0)';
+                            "
+                        >
+                            <div
+                                style="
+                                    width: 48px;
+                                    height: 48px;
+                                    background: #fff;
+                                    border-radius: 12px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 24px;
+                                    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+                                "
+                            >
+                                📞
+                            </div>
+                            <div>
+                                <div
+                                    style="
+                                        font-size: 13px;
+                                        color: #94a3b8;
+                                        font-weight: 600;
+                                        text-transform: uppercase;
+                                        letter-spacing: 0.05em;
+                                        margin-bottom: 4px;
+                                    "
+                                >
+                                    Телефон
+                                </div>
+                                <div
+                                    style="
+                                        font-size: 18px;
+                                        color: var(--primary-text);
+                                        font-weight: 700;
+                                    "
+                                >
+                                    +7 982 812 6007
+                                </div>
+                            </div>
+                        </a>
+
+                        <a
+                            href="https://vk.ru/timofej275"
+                            target="_blank"
+                            style="
+                                text-decoration: none;
+                                display: flex;
+                                align-items: center;
+                                gap: 20px;
+                                padding: 24px;
+                                background: #f8fafc;
+                                border: 1px solid var(--border-color);
+                                border-radius: 20px;
+                                transition: all 0.3s ease;
+                            "
+                            onmouseover="
+                                this.style.borderColor = '#4C75A3';
+                                this.style.transform = 'translateY(-2px)';
+                            "
+                            onmouseout="
+                                this.style.borderColor = 'var(--border-color)';
+                                this.style.transform = 'translateY(0)';
+                            "
+                        >
+                            <div
+                                style="
+                                    width: 48px;
+                                    height: 48px;
+                                    background: #fff;
+                                    border-radius: 12px;
+                                    display: flex;
+                                    align-items: center;
+                                    justify-content: center;
+                                    font-size: 24px;
+                                    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+                                "
+                            >
+                                📱
+                            </div>
+                            <div>
+                                <div
+                                    style="
+                                        font-size: 13px;
+                                        color: #94a3b8;
+                                        font-weight: 600;
+                                        text-transform: uppercase;
+                                        letter-spacing: 0.05em;
+                                        margin-bottom: 4px;
+                                    "
+                                >
+                                    VK
+                                </div>
+                                <div
+                                    style="
+                                        font-size: 18px;
+                                        color: var(--primary-text);
+                                        font-weight: 700;
+                                    "
+                                >
+                                    vk.ru/timofej275
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div
+                        style="
+                            margin-top: 20px;
+                            padding: 20px;
+                            border-radius: 16px;
+                            background: var(--tag-bg);
+                            display: inline-flex;
+                            align-items: center;
+                            gap: 12px;
+                            align-self: flex-start;
+                        "
+                    >
+                        <span
+                            style="
+                                width: 8px;
+                                height: 8px;
+                                background: #10b981;
+                                border-radius: 50%;
+                            "
+                        ></span>
+                        <span
+                            style="
+                                font-size: 14px;
+                                font-weight: 500;
+                                color: var(--accent-blue);
+                            "
+                            >Доступен для связи в рабочее время</span
+                        >
+                    </div>
+                </div>
+            </section>
+        </main>
+    </body>
+</html>
